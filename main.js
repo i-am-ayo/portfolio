@@ -4,6 +4,24 @@
 const projectsData = [
   {
     id: 1,
+    title: 'CampusMart Connect',
+    description: 'A comprehensive college marketplace platform designed for students to buy, sell, and exchange textbooks, electronics, and other essentials. Features secure transactions, user verification, and campus-specific delivery options.',
+    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop',
+    tags: ['React', 'Node.js', 'MongoDB', 'Marketplace'],
+    liveUrl: 'https://campusmart-connect.vercel.app',
+    githubUrl: 'https://github.com/i-am-ayo/campusmart-connect'
+  },
+  {
+    id: 2,
+    title: 'Portfolio v2.0',
+    description: 'Modern portfolio website showcasing advanced development skills with AI assistant integration, dynamic content management, and responsive design. Features real-time chat, project showcase, and professional testimonials.',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop',
+    tags: ['React', 'Next.js', 'Tailwind CSS', 'AI'],
+    liveUrl: 'https://portfolio-nu-nine-ypfiybi9t0.vercel.app',
+    githubUrl: 'https://github.com/i-am-ayo/portfolio-v2'
+  },
+  {
+    id: 3,
     title: 'PRISM Photo Gallery',
     description: 'A sophisticated photo gallery management system for professional photographers. Features private client galleries, secure admin dashboard, and elegant photo presentation with password-protected access for client work.',
     image: 'https://images.unsplash.com/photo-1542744174918-6ca262d73ec7?w=600&h=400&fit=crop',
@@ -12,7 +30,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/prism-photo-gallery'
   },
   {
-    id: 2,
+    id: 4,
     title: 'MK ArtPrint',
     description: 'Premium e-commerce platform for custom clothing and printing services in Côte d\'Ivoire. Features product catalog, custom design uploads, shopping cart, and admin panel for order management.',
     image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=400&fit=crop',
@@ -21,7 +39,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/mk-artprint'
   },
   {
-    id: 3,
+    id: 5,
     title: 'ChinaEduLink Agency',
     description: 'Educational consultancy platform connecting international students with academic opportunities in China. Features comprehensive program listings, application tracking, and student support services.',
     image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&h=400&fit=crop',
@@ -30,7 +48,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/chinaedulink'
   },
   {
-    id: 4,
+    id: 6,
     title: 'TaskFlow Pro',
     description: 'Advanced task management application with team collaboration, real-time updates, and intelligent project tracking. Features Kanban boards, Gantt charts, and automated workflows.',
     image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop',
@@ -39,7 +57,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/taskflow-pro'
   },
   {
-    id: 5,
+    id: 7,
     title: 'WeatherFlow Dashboard',
     description: 'Real-time weather monitoring dashboard with advanced analytics, predictive forecasting, and interactive maps. Features location-based alerts and historical data visualization.',
     image: 'https://images.unsplash.com/photo-1592210454359-90d3d80b3d54?w=600&h=400&fit=crop',
@@ -48,7 +66,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/weatherflow-dashboard'
   },
   {
-    id: 6,
+    id: 8,
     title: 'CyberShield Pro',
     description: 'Comprehensive cybersecurity toolkit featuring vulnerability scanning, password management, and security analytics dashboard for enterprise security monitoring.',
     image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop',
@@ -57,7 +75,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/cybershield-pro'
   },
   {
-    id: 7,
+    id: 9,
     title: 'AI Content Generator',
     description: 'Multi-purpose AI content creation platform supporting text, image, and code generation. Features custom templates, batch processing, and API integration.',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop',
@@ -66,7 +84,7 @@ const projectsData = [
     githubUrl: 'https://github.com/i-am-ayo/ai-content-generator'
   },
   {
-    id: 8,
+    id: 10,
     title: 'Landing Page',
     description: 'Modern, responsive landing page template with optimized performance, SEO best practices, and conversion-focused design elements.',
     image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop',
