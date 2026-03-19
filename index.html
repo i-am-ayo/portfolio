@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayomide Balogun — Software Engineer & Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-atmosphere noise-overlay min-h-screen">
+  
+  <!-- Mobile Menu Button -->
+  <button 
+    id="mobile-menu-btn"
+    class="lg:hidden fixed top-4 left-4 z-50 p-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)]"
+    aria-label="Toggle menu"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <!-- Sidebar -->
+  <aside 
+    id="sidebar"
+    class="sidebar expanded fixed left-0 top-0 h-full z-40 flex flex-col bg-[var(--bg-secondary)] border-r border-[var(--border)] transform -translate-x-full lg:translate-x-0 transition-transform duration-300"
+  >
+    <!-- Logo & Toggle -->
+    <div class="p-5 flex items-center justify-between border-b border-[var(--border)]">
+      <div class="sidebar-logo flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[var(--accent)] flex items-center justify-center font-bold text-[var(--bg-primary)]">
+          A
+        </div>
+        <span class="sidebar-text font-semibold text-lg">Ayomide</span>
+      </div>
+      <button 
+        id="sidebar-toggle"
+        class="p-2 rounded-lg hover:bg-[var(--bg-elevated)] transition-colors hidden lg:block"
+        aria-label="Toggle sidebar"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 py-4 px-3 overflow-y-auto">
+      <ul class="space-y-1">
+        <li>
+          <a href="#home" class="sidebar-link active flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="sidebar-text">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            <span class="sidebar-text">About Me</span>
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+            <span class="sidebar-text">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#design" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+            </svg>
+            <span class="sidebar-text">Design</span>
+          </a>
+        </li>
+        <li>
+          <a href="#techtips" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+            <span class="sidebar-text">Tech Tips</span>
+          </a>
+        </li>
+        <li>
+          <a href="#resources" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+            <span class="sidebar-text">Resources</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ai-assistant" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="sidebar-text">AI Assistant</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="sidebar-link flex items-center gap-3 px-3 py-3 rounded-lg">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="sidebar-text">Contact</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="p-4 border-t border-[var(--border)]">
+      <div class="sidebar-text">
+        <p class="text-xs text-[var(--fg-muted)] mb-2">Currently in</p>
+        <p class="text-sm font-medium flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+          Beijing, China
+        </p>
+      </div>
+
+      <div class="mt-4 flex gap-2">
+        <button
+          id="theme-toggle"
+          class="flex-1 px-3 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] flex items-center justify-center gap-2"
+          type="button"
+          aria-label="Toggle light and dark theme"
+        >
+          <span class="text-base">🌓</span>
+          <span class="sidebar-text">Theme</span>
+        </button>
+      </div>
+
+      <!-- Now Playing widget -->
+      <div
+        class="mt-4 p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)]"
+      >
+        <!-- Album artwork and track info -->
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 bg-[var(--accent-muted)]">
+            <img 
+              id="now-playing-artwork" 
+              src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop" 
+              alt="Album artwork" 
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="w-full h-full hidden items-center justify-center text-[var(--accent)]">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-[var(--fg-muted)]">Now Playing</p>
+            <p id="now-playing-title" class="text-sm font-medium truncate">Loading...</p>
+            <p id="now-playing-artist" class="text-xs text-[var(--fg-muted)] truncate mt-0.5"> </p>
+          </div>
+        </div>
+
+        <!-- Controls and visualizer -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <button
+              id="music-prev"
+              type="button"
+              class="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] flex items-center justify-center transition-colors"
+              aria-label="Previous song"
+            >
+              <span class="text-sm" aria-hidden="true">⏮</span>
+            </button>
+
+            <button
+              id="music-toggle"
+              type="button"
+              class="w-8 h-8 rounded-lg bg-[var(--accent)] text-[var(--bg-primary)] border border-[var(--accent)] hover:opacity-90 flex items-center justify-center transition-all"
+              aria-label="Play music"
+              data-playing="false"
+            >
+              <span class="text-sm" aria-hidden="true">▶</span>
+            </button>
+
+            <button
+              id="music-next"
+              type="button"
+              class="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] flex items-center justify-center transition-colors"
+              aria-label="Next song"
+            >
+              <span class="text-sm" aria-hidden="true">⏭</span>
+            </button>
+          </div>
+
+          <!-- Visualizer bars -->
+          <div
+            id="music-eq"
+            class="flex gap-1"
+            aria-hidden="true"
+            style="opacity: 0;"
+          >
+            <span class="w-1 h-3 bg-[var(--accent)] rounded-full animate-pulse"></span>
+            <span class="w-1 h-4 bg-[var(--accent)] rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+            <span class="w-1 h-2 bg-[var(--accent)] rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+          </div>
+        </div>
+      </div>
+
+      <p id="music-status" class="hidden mt-2 text-xs text-[var(--fg-muted)]"></p>
+
+      <!-- Playlist Toggle Button -->
+      <button
+        id="playlist-toggle"
+        type="button"
+        class="mt-3 w-full px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-sm text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] flex items-center justify-center gap-2"
+        aria-label="Toggle playlist"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+        </svg>
+        <span>Playlist</span>
+        <span id="playlist-count" class="text-xs bg-[var(--accent-muted)] text-[var(--accent)] px-2 py-0.5 rounded-full">8</span>
+      </button>
+
+      <!-- Playlist Section -->
+      <div id="playlist-section" class="hidden mt-3">
+        <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl p-3 max-h-64 overflow-y-auto">
+          <h4 class="text-sm font-semibold text-[var(--fg-primary)] mb-3 flex items-center justify-between">
+            <span>Playlist</span>
+            <button
+              id="close-playlist"
+              class="text-[var(--fg-muted)] hover:text-[var(--fg-primary)] transition-colors"
+              aria-label="Close playlist"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </h4>
+          <div id="playlist-items" class="space-y-2">
+            <!-- Playlist items will be rendered by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main id="main-content" class="lg:ml-[260px] transition-all duration-300">
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative grid-pattern">
+      <!-- Decorative elements -->
+      <div class="absolute top-20 right-20 w-72 h-72 bg-[var(--accent)] opacity-5 rounded-full blur-3xl float-animation"></div>
+      <div class="absolute bottom-40 left-20 w-48 h-48 bg-[var(--accent)] opacity-10 rounded-full blur-2xl" style="animation: float 8s ease-in-out infinite reverse;"></div>
+      
+      <div class="container mx-auto px-6 lg:px-12 py-20">
+        <div class="max-w-4xl">
+          <!-- Status badge -->
+          <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent-muted)] border border-[var(--accent)] border-opacity-30 mb-8">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+            <span class="text-sm text-[var(--accent)] font-medium">Available for opportunities</span>
+          </div>
+
+          <!-- Name -->
+          <h1 class="reveal reveal-delay-1 text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6">
+            <span class="block text-[var(--fg-primary)]">Ayomide</span>
+            <span class="block gradient-text">Balogun</span>
+          </h1>
+
+          <!-- Title -->
+          <p class="reveal reveal-delay-2 text-xl md:text-2xl text-[var(--fg-secondary)] mb-4 font-light">
+            Software Engineer <span class="text-[var(--fg-muted)]">|</span> Designer <span class="text-[var(--fg-muted)]">|</span> Tech Explorer
+          </p>
+
+          <!-- Introduction -->
+          <p class="reveal reveal-delay-3 text-lg text-[var(--fg-muted)] max-w-2xl mb-10 leading-relaxed">
+            Building digital experiences at the intersection of code and creativity. 
+            Currently studying in China, crafting solutions that bridge cultures and technologies.
+          </p>
+
+          <!-- CTAs -->
+          <div class="reveal reveal-delay-4 flex flex-wrap gap-4">
+            <a href="#projects" class="btn-primary inline-flex items-center gap-2">
+              <span>View Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+            <a href="#ai-assistant" class="btn-secondary inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+              <span>Ask AI About Me</span>
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="reveal reveal-delay-4 mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="text-center md:text-left">
+              <p class="text-3xl md:text-4xl font-bold text-[var(--accent)]">15+</p>
+              <p class="text-sm text-[var(--fg-muted)]">Projects Built</p>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-3xl md:text-4xl font-bold text-[var(--accent)]">3+</p>
+              <p class="text-sm text-[var(--fg-muted)]">Years Coding</p>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-3xl md:text-4xl font-bold text-[var(--accent)]">8+</p>
+              <p class="text-sm text-[var(--fg-muted)]">Technologies</p>
+            </div>
+            <div class="text-center md:text-left">
+              <p class="text-3xl md:text-4xl font-bold text-[var(--accent)]">∞</p>
+              <p class="text-sm text-[var(--fg-muted)]">Curiosity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--fg-muted)]">
+        <span class="text-xs uppercase tracking-widest">Scroll</span>
+        <div class="w-6 h-10 rounded-full border border-[var(--border)] flex justify-center pt-2">
+          <div class="w-1.5 h-3 rounded-full bg-[var(--accent)] animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Left: Content -->
+          <div>
+            <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">01 — ABOUT</span>
+            <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold mb-8">
+              The Story Behind<br/>the Code
+            </h2>
+            <div class="reveal reveal-delay-2 space-y-6 text-[var(--fg-secondary)] text-lg leading-relaxed">
+              <p>
+                I'm Ayomide Balogun, a software engineer and graphic designer passionate about creating 
+                technology that makes a difference. Currently pursuing my degree in China, I blend 
+                technical expertise with creative vision.
+              </p>
+              <p>
+                My journey started with curiosity about how things work, evolved through countless 
+                hours of coding, and now focuses on building products that solve real problems. 
+                I believe great software is invisible — it just works.
+              </p>
+              <p>
+                When I'm not coding, you'll find me exploring cybersecurity, contributing to 
+                open-source projects, or sharing knowledge through tech tips and tutorials.
+              </p>
+            </div>
+
+            <!-- Skills -->
+            <div class="reveal reveal-delay-3 mt-10">
+              <h3 class="text-sm font-mono text-[var(--fg-muted)] mb-4 uppercase tracking-wider">Core Skills</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">TypeScript</span>
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">Next.js</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Tailwind CSS</span>
+                <span class="tech-badge">Figma</span>
+                <span class="tech-badge">Photoshop</span>
+                <span class="tech-badge">Git</span>
+              </div>
+            </div>
+
+            <!-- Proficiency Bars -->
+            <div class="reveal mt-10 space-y-4">
+              <h3 class="text-sm font-mono text-[var(--fg-muted)] uppercase tracking-wider">Proficiency</h3>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-[var(--fg-secondary)]">Frontend Development</span>
+                  <span class="text-sm text-[var(--accent)]">90%</span>
+                </div>
+                <div class="h-2 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-[var(--accent)] to-amber-400 rounded-full" style="width: 0%;" data-width="90%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-[var(--fg-secondary)]">Backend Development</span>
+                  <span class="text-sm text-[var(--accent)]">75%</span>
+                </div>
+                <div class="h-2 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-[var(--accent)] to-amber-400 rounded-full" style="width: 0%;" data-width="75%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-[var(--fg-secondary)]">UI/UX Design</span>
+                  <span class="text-sm text-[var(--accent)]">85%</span>
+                </div>
+                <div class="h-2 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-[var(--accent)] to-amber-400 rounded-full" style="width: 0%;" data-width="85%"></div>
+                </div>
+              </div>
+              
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-sm text-[var(--fg-secondary)]">DevOps & Tools</span>
+                  <span class="text-sm text-[var(--accent)]">70%</span>
+                </div>
+                <div class="h-2 bg-[var(--bg-elevated)] rounded-full overflow-hidden">
+                  <div class="skill-bar h-full bg-gradient-to-r from-[var(--accent)] to-amber-400 rounded-full" style="width: 0%;" data-width="70%"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Journey Timeline -->
+            <div class="reveal mt-12">
+              <h3 class="text-sm font-mono text-[var(--fg-muted)] mb-6 uppercase tracking-wider">Journey</h3>
+              <div class="relative border-l-2 border-[var(--border)] pl-8 space-y-10">
+                
+                <div class="relative">
+                  <div class="absolute -left-[25px] w-4 h-4 rounded-full bg-[var(--accent)] border-4 border-[var(--bg-primary)]"></div>
+                  <div class="bg-[var(--bg-elevated)] rounded-xl p-5 border border-[var(--border)]">
+                    <span class="text-xs font-mono text-[var(--accent)]">2022 — Present</span>
+                    <h4 class="font-semibold text-lg mt-1">Computer Science Student</h4>
+                    <p class="text-[var(--fg-muted)] text-sm">Beijing, China</p>
+                    <p class="text-[var(--fg-secondary)] mt-2 text-sm">Pursuing degree while building real-world projects and contributing to open source.</p>
+                  </div>
+                </div>
+                
+                <div class="relative">
+                  <div class="absolute -left-[25px] w-4 h-4 rounded-full bg-[var(--fg-muted)] border-4 border-[var(--bg-primary)]"></div>
+                  <div class="bg-[var(--bg-elevated)] rounded-xl p-5 border border-[var(--border)]">
+                    <span class="text-xs font-mono text-[var(--fg-muted)]">2021 — 2022</span>
+                    <h4 class="font-semibold text-lg mt-1">Freelance Designer & Developer</h4>
+                    <p class="text-[var(--fg-muted)] text-sm">Remote</p>
+                    <p class="text-[var(--fg-secondary)] mt-2 text-sm">Delivered 20+ projects for clients across branding, web development, and UI design.</p>
+                  </div>
+                </div>
+                
+                <div class="relative">
+                  <div class="absolute -left-[25px] w-4 h-4 rounded-full bg-[var(--fg-muted)] border-4 border-[var(--bg-primary)]"></div>
+                  <div class="bg-[var(--bg-elevated)] rounded-xl p-5 border border-[var(--border)]">
+                    <span class="text-xs font-mono text-[var(--fg-muted)]">2020</span>
+                    <h4 class="font-semibold text-lg mt-1">Started Coding Journey</h4>
+                    <p class="text-[var(--fg-muted)] text-sm">Self-taught</p>
+                    <p class="text-[var(--fg-secondary)] mt-2 text-sm">First line of code written. Fell in love with building things that live on the internet.</p>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual -->
+          <div class="reveal reveal-delay-2 relative">
+            <div class="aspect-square rounded-2xl bg-gradient-to-br from-[var(--bg-elevated)] to-[var(--card)] border border-[var(--border)] p-8 relative overflow-hidden">
+              <!-- Code snippet decoration -->
+              <div class="font-mono text-sm text-[var(--fg-muted)] space-y-2">
+                <p><span class="text-[var(--accent)]">const</span> developer = {</p>
+                <p class="pl-4">name: <span class="text-green-400">"Ayomide"</span>,</p>
+                <p class="pl-4">location: <span class="text-green-400">"Beijing, China"</span>,</p>
+                <p class="pl-4">passions: [</p>
+                <p class="pl-8"><span class="text-green-400">"clean code"</span>,</p>
+                <p class="pl-8"><span class="text-green-400">"UI/UX design"</span>,</p>
+                <p class="pl-8"><span class="text-green-400">"cybersecurity"</span></p>
+                <p class="pl-4">],</p>
+                <p class="pl-4">available: <span class="text-blue-400">true</span></p>
+                <p>};</p>
+              </div>
+              
+              <!-- Decorative corner -->
+              <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-[var(--accent)] opacity-10 rounded-full blur-2xl"></div>
+            </div>
+            
+            <!-- Floating badges -->
+            <div class="absolute -top-4 -right-4 px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--bg-primary)] font-semibold text-sm shadow-lg float-animation">
+              Open to Work
+            </div>
+
+            <!-- Currently widget -->
+            <div class="reveal bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 mt-8">
+              <h3 class="font-semibold mb-4 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                Currently
+              </h3>
+              <ul class="space-y-4 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="text-[var(--accent)]">📍</span>
+                  <div>
+                    <p class="text-[var(--fg-muted)]">Location</p>
+                    <p class="text-[var(--fg-primary)]">Beijing, China</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-[var(--accent)]">📚</span>
+                  <div>
+                    <p class="text-[var(--fg-muted)]">Learning</p>
+                    <p class="text-[var(--fg-primary)]">Rust &amp; System Design</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-[var(--accent)]">🔧</span>
+                  <div>
+                    <p class="text-[var(--fg-muted)]">Building</p>
+                    <p class="text-[var(--fg-primary)]">AI-powered portfolio platform</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-[var(--accent)]">🎯</span>
+                  <div>
+                    <p class="text-[var(--fg-muted)]">2024 Goal</p>
+                    <p class="text-[var(--fg-primary)]">Launch 3 open-source projects</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-[var(--bg-secondary)]">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">02 — PROJECTS</span>
+          <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold">Featured Work</h2>
+          <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] mt-4 max-w-2xl mx-auto">
+            A selection of projects that showcase my skills in development, design, and problem-solving.
+          </p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+          <!-- Projects will be rendered by JS -->
+        </div>
+
+        <!-- View All -->
+        <div class="reveal text-center mt-12">
+          <a href="https://github.com/ayomide" target="_blank" rel="noopener" class="btn-secondary inline-flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span>View All on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Portfolio Section -->
+    <section id="design" class="py-24 relative">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">03 — DESIGN</span>
+          <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold">Design Portfolio</h2>
+          <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] mt-4 max-w-2xl mx-auto">
+            Visual creations spanning brand identity, social media, and digital experiences.
+          </p>
+        </div>
+
+        <!-- Design Categories -->
+        <div class="reveal reveal-delay-2 flex flex-wrap justify-center gap-3 mb-12">
+          <button class="design-filter active px-5 py-2 rounded-full text-sm font-medium transition-all bg-[var(--accent)] text-[var(--bg-primary)]" data-filter="all">All Work</button>
+          <button class="design-filter px-5 py-2 rounded-full text-sm font-medium transition-all bg-[var(--bg-elevated)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]" data-filter="branding">Branding</button>
+          <button class="design-filter px-5 py-2 rounded-full text-sm font-medium transition-all bg-[var(--bg-elevated)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]" data-filter="social">Social Media</button>
+          <button class="design-filter px-5 py-2 rounded-full text-sm font-medium transition-all bg-[var(--bg-elevated)] text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]" data-filter="ui">UI Design</button>
+        </div>
+
+        <!-- Design Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="design-grid">
+          <!-- Designs will be rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Tips Section -->
+    <section id="techtips" class="py-24 bg-[var(--bg-secondary)]">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16">
+          <div>
+            <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">04 — TECH TIPS</span>
+            <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold">Latest Insights</h2>
+            <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] mt-4 max-w-xl">
+              Practical tips, tutorials, and resources for developers and tech enthusiasts.
+            </p>
+          </div>
+          <a href="#" onclick="viewAllArticles(event)" class="reveal reveal-delay-2 btn-secondary mt-6 md:mt-0 inline-flex items-center gap-2">
+            View All Articles
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="articles-grid">
+          <!-- Articles will be rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-24">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-16">
+          <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">05 — RESOURCES</span>
+          <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold">Useful Tools</h2>
+          <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] mt-4 max-w-2xl mx-auto">
+            Curated collection of tools and platforms I use and recommend.
+          </p>
+        </div>
+
+        <!-- Resource Categories -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="resources-grid">
+          <!-- Resources will be rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Assistant Section -->
+    <section id="ai-assistant" class="py-24 bg-[var(--bg-secondary)] relative overflow-hidden">
+      <!-- Background decoration -->
+      <div class="absolute inset-0 opacity-30">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] rounded-full blur-[150px] opacity-10"></div>
+      </div>
+      
+      <div class="container mx-auto px-6 lg:px-12 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Left: Info -->
+          <div>
+            <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">06 — AI ASSISTANT</span>
+            <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold mb-6">
+              Ask About Me
+            </h2>
+            <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] text-lg mb-8">
+              This AI assistant is trained on my portfolio data. Ask anything about my skills, 
+              projects, experience, or goals — get instant answers.
+            </p>
+            
+            <!-- Sample questions -->
+            <div class="reveal reveal-delay-3 space-y-3">
+              <p class="text-sm text-[var(--fg-muted)] uppercase tracking-wider mb-4">Try asking:</p>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "What projects has Ayomide built?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "What technologies does he use?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "How can I collaborate with him?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "Tell me about his experience"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "What's his educational background?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "How can I hire him?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "What services does he offer?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "Tell me about PRISM Gallery"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "What about MK ArtPrint?"
+              </button>
+              <button class="sample-question w-full text-left px-4 py-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors text-[var(--fg-secondary)] hover:text-[var(--fg-primary)]">
+                "Explain ChinaEduLink platform"
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Chat Interface -->
+          <div class="reveal reveal-delay-2">
+            <div class="chat-container h-[500px] flex flex-col">
+              <!-- Chat Header -->
+              <div class="px-5 py-4 border-b border-[var(--border)] flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-[var(--accent)] flex items-center justify-center relative pulse-ring">
+                  <svg class="w-5 h-5 text-[var(--bg-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold">Ayomide AI</p>
+                  <p class="text-xs text-green-500">Online</p>
+                </div>
+              </div>
+
+              <!-- Chat Messages -->
+              <div class="flex-1 overflow-y-auto p-5 space-y-4" id="chat-messages">
+                <div class="chat-message flex gap-3">
+                  <div class="w-8 h-8 rounded-full bg-[var(--accent)] flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-[var(--bg-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div class="bg-[var(--bg-elevated)] rounded-2xl rounded-tl-sm px-4 py-3 max-w-[80%]">
+                    <p class="text-[var(--fg-secondary)]">Hi! I'm Ayomide's AI assistant. Ask me anything about his work, skills, or experience. I'm here to help you learn more!</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chat Input -->
+              <div class="p-4 border-t border-[var(--border)]">
+                <form id="chat-form" class="flex gap-3">
+                  <input 
+                    type="text" 
+                    id="chat-input"
+                    placeholder="Ask about Ayomide..."
+                    class="flex-1 bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl px-4 py-3 text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:border-[var(--accent)] focus:outline-none transition-colors"
+                    autocomplete="off"
+                  />
+                  <button 
+                    type="submit"
+                    class="px-5 py-3 bg-[var(--accent)] text-[var(--bg-primary)] rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
+                    aria-label="Send message"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-[var(--bg-secondary)] overflow-hidden">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-12">
+          <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">TESTIMONIALS</span>
+          <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold">What People Say</h2>
+        </div>
+        
+        <div class="reveal reveal-delay-2 flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide" style="scrollbar-width: none;">
+          
+          <div class="flex-shrink-0 w-[350px] snap-start bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6">
+            <div class="flex items-center gap-1 mb-4">
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-[var(--fg-secondary)] mb-6">"Ayomide delivered exceptional work on our e-commerce project. His attention to detail and ability to translate requirements into beautiful interfaces is remarkable."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[var(--accent-muted)] flex items-center justify-center font-semibold text-[var(--accent)]">JD</div>
+              <div>
+                <p class="font-medium">John Doe</p>
+                <p class="text-xs text-[var(--fg-muted)]">CEO, TechStartup</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex-shrink-0 w-[350px] snap-start bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6">
+            <div class="flex items-center gap-1 mb-4">
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-[var(--fg-secondary)] mb-6">"A rare combination of technical skill and creative vision. Ayomide's designs helped us increase user engagement by 40%."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[var(--accent-muted)] flex items-center justify-center font-semibold text-[var(--accent)]">SM</div>
+              <div>
+                <p class="font-medium">Sarah Miller</p>
+                <p class="text-xs text-[var(--fg-muted)]">Product Manager, DesignCo</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex-shrink-0 w-[350px] snap-start bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6">
+            <div class="flex items-center gap-1 mb-4">
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg class="w-5 h-5 text-[var(--accent)]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <p class="text-[var(--fg-secondary)] mb-6">"Working with Ayomide on our open-source project was a pleasure. Clean code, great communication, and always delivers on time."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[var(--accent-muted)] flex items-center justify-center font-semibold text-[var(--accent)]">AC</div>
+              <div>
+                <p class="font-medium">Alex Chen</p>
+                <p class="text-xs text-[var(--fg-muted)]">Open Source Maintainer</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="max-w-3xl mx-auto text-center">
+          <span class="reveal text-sm font-mono text-[var(--accent)] tracking-wider mb-4 block">07 — CONTACT</span>
+          <h2 class="reveal reveal-delay-1 text-4xl md:text-5xl font-bold mb-6">Let's Connect</h2>
+          <p class="reveal reveal-delay-2 text-[var(--fg-secondary)] text-lg mb-12">
+            Have a project in mind or just want to chat? I'm always open to discussing new opportunities.
+          </p>
+
+          <!-- Contact Links -->
+          <div class="reveal reveal-delay-3 flex flex-wrap justify-center gap-4 mb-12">
+            <a href="mailto:balogunayomide45@gmail.com" class="btn-primary inline-flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <span>Send Email</span>
+            </a>
+            <a href="#meeting-scheduler" class="btn-secondary inline-flex items-center gap-2" onclick="openMeetingScheduler(event)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span>Schedule Call</span>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="reveal reveal-delay-4 flex justify-center gap-4">
+            <a href="https://github.com/i-am-ayo" target="_blank" class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="GitHub">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Twitter">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-12 h-12 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Dribbble">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meeting Scheduler Modal -->
+    <div id="meeting-scheduler" class="fixed inset-0 z-50 hidden">
+      <!-- Backdrop -->
+      <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeMeetingScheduler()"></div>
+      
+      <!-- Modal Content -->
+      <div class="absolute inset-6 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-sm md:w-full bg-[var(--bg-primary)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+        <!-- Header -->
+        <div class="p-4 border-b border-[var(--border)]">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-semibold text-[var(--fg-primary)]">Schedule a Meeting</h3>
+              <p class="text-xs text-[var(--fg-muted)] mt-1">Let's discuss your project</p>
+            </div>
+            <button onclick="closeMeetingScheduler()" class="p-1.5 rounded-lg hover:bg-[var(--bg-elevated)] transition-colors">
+              <svg class="w-4 h-4 text-[var(--fg-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form id="meeting-form" class="p-4 space-y-3">
+          <!-- Pre-included message -->
+          <div class="bg-[var(--bg-elevated)] border border-[var(--border)] rounded-lg p-3">
+            <p class="text-xs text-[var(--fg-secondary)] leading-relaxed">
+              Hi Ayomide, I'm interested in discussing a potential project with you. I'd love to schedule a call to explore how we can work together. Please let me know your availability.
+            </p>
+          </div>
+
+          <!-- Name Field -->
+          <div>
+            <label for="meeting-name" class="block text-xs font-medium text-[var(--fg-primary)] mb-1">
+              Your Name *
+            </label>
+            <input 
+              type="text" 
+              id="meeting-name" 
+              name="name" 
+              required
+              class="w-full px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors text-sm"
+              placeholder="John Doe"
+            />
+          </div>
+
+          <!-- Email Field -->
+          <div>
+            <label for="meeting-email" class="block text-xs font-medium text-[var(--fg-primary)] mb-1">
+              Email Address *
+            </label>
+            <input 
+              type="email" 
+              id="meeting-email" 
+              name="email" 
+              required
+              class="w-full px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors text-sm"
+              placeholder="john@example.com"
+            />
+          </div>
+
+          <!-- Phone Field -->
+          <div>
+            <label for="meeting-phone" class="block text-xs font-medium text-[var(--fg-primary)] mb-1">
+              Phone Number
+            </label>
+            <input 
+              type="tel" 
+              id="meeting-phone" 
+              name="phone"
+              class="w-full px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors text-sm"
+              placeholder="+1 (555) 123-4567"
+            />
+          </div>
+
+          <!-- Additional Message -->
+          <div>
+            <label for="meeting-message" class="block text-xs font-medium text-[var(--fg-primary)] mb-1">
+              Additional Details (Optional)
+            </label>
+            <textarea 
+              id="meeting-message" 
+              name="message" 
+              rows="2"
+              class="w-full px-3 py-2 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:outline-none focus:border-[var(--accent)] transition-colors resize-none text-sm"
+              placeholder="Any specific topics you'd like to discuss?"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit"
+            class="w-full btn-primary py-2.5 flex items-center justify-center gap-2 text-sm"
+            id="submit-meeting"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+            <span>Send Meeting Request</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Article Modal -->
+    <div id="article-modal" class="fixed inset-0 z-50 hidden">
+      <!-- Backdrop -->
+      <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeArticleModal()"></div>
+      
+      <!-- Modal Content -->
+      <div class="absolute inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:max-w-4xl md:w-full bg-[var(--bg-primary)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto">
+        <!-- Header -->
+        <div class="p-6 border-b border-[var(--border)]">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 id="article-title" class="text-2xl font-semibold text-[var(--fg-primary)] mb-2">Article Title</h3>
+              <div class="flex items-center gap-4 text-sm text-[var(--fg-muted)]">
+                <span id="article-category" class="px-3 py-1 rounded-full bg-[var(--accent-muted)] text-[var(--accent)]">Category</span>
+                <span id="article-date">Date</span>
+                <span id="article-read-time">Read time</span>
+              </div>
+            </div>
+            <button onclick="closeArticleModal()" class="p-2 rounded-lg hover:bg-[var(--bg-elevated)] transition-colors">
+              <svg class="w-5 h-5 text-[var(--fg-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Article Content -->
+        <div class="p-6">
+          <div id="article-content" class="prose prose-invert max-w-none">
+            <!-- Article content will be inserted here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="fixed bottom-4 right-4 bg-[var(--accent)] text-[var(--bg-primary)] px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 z-50">
+      <div class="flex items-center gap-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span>Meeting request sent successfully!</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-[var(--border)]">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-[var(--fg-muted)] text-sm">
+            Built with precision by Ayomide Balogun
+          </p>
+          <p class="text-[var(--fg-muted)] text-sm font-mono">
+            2024
+          </p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Command Palette Trigger -->
+  <button 
+    id="cmd-palette-btn"
+    class="fixed bottom-6 right-6 z-50 px-4 py-3 bg-[var(--bg-elevated)] border border-[var(--border)] rounded-xl flex items-center gap-3 hover:border-[var(--accent)] transition-colors group"
+    aria-label="Open command palette"
+  >
+    <svg class="w-5 h-5 text-[var(--fg-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    </svg>
+    <span class="text-sm text-[var(--fg-muted)] hidden sm:inline">Search</span>
+    <kbd class="px-2 py-1 text-xs bg-[var(--bg-primary)] rounded border border-[var(--border)] text-[var(--fg-muted)] hidden sm:inline">⌘K</kbd>
+  </button>
+
+  <!-- Command Palette Modal -->
+  <div id="cmd-palette" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="cmd-backdrop"></div>
+    <div class="absolute top-[20%] left-1/2 -translate-x-1/2 w-full max-w-xl mx-4">
+      <div class="bg-[var(--bg-secondary)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-2xl">
+        <div class="p-4 border-b border-[var(--border)]">
+          <input 
+            type="text" 
+            id="cmd-input"
+            placeholder="Search sections, projects, or actions..."
+            class="w-full bg-transparent text-lg text-[var(--fg-primary)] placeholder-[var(--fg-muted)] focus:outline-none"
+          />
+        </div>
+        <div class="max-h-80 overflow-y-auto p-2" id="cmd-results">
+          <!-- Results populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="music-tracks.js" defer></script>
+  <script src="music.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
+
